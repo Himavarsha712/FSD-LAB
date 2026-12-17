@@ -1,17 +1,27 @@
-const http = require('http');
+const express = require('express');
 
-const server = http.createServer((req, res) => {
+const app = express();
 
-    res.writeHead(200, {'Content-Type': 'text/plain'});
+app.use(express.json());
 
-    res.end('Hello World! Welcome to Node.js\nName:G.Himavarsha\nRoll no: 24WH1A0569');
+app.get('/', (req, res) => {
+    res.send('Name: Himavarsha\nRoll No: 24WH1A0569\nWelcome to User Login System');
+});
+
+app.post('/login', (req, res) => {
+
+    const username = req.body.username;
+    const password = req.body.password;
+
+    if (username === 'admin' && password === '1234') {
+        res.send('Himavarsha_24WH1A0569\nLogin Successful');
+    }
+    else {
+        res.send('Himavarsha_24WH1A0569\nInvalid Username or Password');
+    }
 
 });
 
-server.listen(3000, () => {
-    console.log('Server running at http://localhost:3000');
+app.listen(3000, () => {
+    console.log('Server running at port http://localhost:3000');
 });
-            
-            
-
- 
